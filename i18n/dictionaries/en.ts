@@ -4,9 +4,9 @@ import type { Dictionary } from "../types";
 
 const en: Dictionary = {
   meta: {
-    title: "My Budget – Monthly Budget Planner for iPhone and iPad",
+    title: "My Budget – Free Budget Planner for iPhone and iPad",
     description: "My Budget is a free budget planner for iPhone and iPad: log expenses in seconds, track recurring bills automatically. No account, no ads, no tracking.",
-    ogTitle: "My Budget – Monthly Budget Planner for iPhone and iPad",
+    ogTitle: "My Budget – Free Budget Planner for iPhone and iPad",
     ogDescription: "Budget, expenses and recurring bills at a glance. No account, no ads, no tracking.",
     ogImageAlt: "My Budget on iPhone: overview and insights for a month",
   },
@@ -16,6 +16,10 @@ const en: Dictionary = {
     features: "Features",
     privacy: "Privacy",
     help: "Help",
+    applePay: "Apple Pay",
+    reports: "Expenses",
+    free: "Free & private",
+    menu: "Menu",
   },
   ids: {
     features: "features",
@@ -35,7 +39,7 @@ const en: Dictionary = {
     },
   },
   hero: {
-    eyebrow: "Budget planner for iPhone and iPad",
+    eyebrow: "Free budget planner for iPhone and iPad",
     title: "How much is left this month?",
     lead: "My Budget shows you what you’ve spent and what’s left until the end of the month. You log an expense in seconds, and recurring bills log themselves.",
     pills: ["No account", "No ads", "No tracking"],
@@ -58,7 +62,7 @@ const en: Dictionary = {
           "Shared a bill? Divide it by the number of people or enter your share, even afterward for an Apple Pay payment",
           "When you pay abroad, you log the amount in the local currency. My Budget converts it at the European Central Bank’s daily rate and keeps what you paid",
           "If a scanned receipt belongs to a recurring bill or an Apple Pay payment that’s already there, My Budget offers to attach it instead of counting it twice",
-          "Business trip? Collect receipts and hand them to accounting as one report with a tap: a PDF with every receipt, plus a table and the original files. Recurring bills can be business expenses too, like a software subscription for work",
+          "Business trip? Collect receipts and hand them to accounting as one report with a tap: a PDF with every receipt, plus a table and the original files. Recurring bills can be business expenses too, like a software subscription for work. <a href=\"/en/expense-reports\">How expense reports work</a>",
           "Also with Siri, with Shortcuts or with the button in Control Center",
         ],
         alt: "Check Receipt: a $18.76 receipt is recognized, the four items add up exactly to the total, and Groceries is suggested as the category.",
@@ -68,7 +72,7 @@ const en: Dictionary = {
         title: "Apple Pay logs itself",
         text: "Set up an automation in the Shortcuts app once, one for all your cards. After that, Apple Pay payments land in My Budget on their own, with amount, merchant and card.",
         checks: [
-          "The app walks you through the setup step by step. <a href=\"#apple-pay\">The guide is also right here</a>",
+          "The app walks you through the setup step by step. <a href=\"/en/apple-pay\">The guide is also right here</a>",
           "Every card gets its payment method: assign it once, and it’s always filed correctly",
           "To be safe, payments go to “To Review” first, because iOS also reports declined payments",
         ],
@@ -130,7 +134,7 @@ const en: Dictionary = {
       },
       {
         title: "Siri and Shortcuts",
-        text: "“Log an expense in My Budget” – or ask how your month is going.",
+        text: "“Log an expense in My Budget” – then just say what it was: “12.50 at Whole Foods for groceries”. Or ask how your month is going.",
       },
       {
         title: "Your categories",
@@ -170,6 +174,17 @@ const en: Dictionary = {
     link: "Read the Privacy Policy",
   },
   applePay: {
+    page: {
+      title: "Log Apple Pay payments automatically – My Budget",
+      description: "Pay with your iPhone and it’s already logged: how to set up the automation in the Shortcuts app, step by step for iOS 27 and iOS 26.",
+      kicker: "Guide",
+      heading: "Log Apple Pay payments automatically",
+      lead: "You pay with your iPhone, and the payment shows up in My Budget with amount, merchant and card. To get there, you set up one automation in the Shortcuts app.",
+      pills: ["Set up once", "One automation for all cards", "No bank access"],
+      cta: "Go to the guide",
+      stepsTitle: "How to set it up",
+      faqTitle: "If something doesn’t work",
+    },
     title: "Set up Apple Pay",
     intro: "Once, in the Shortcuts app. The steps depend on your iOS version. On iPhone, My Budget shows you the right ones under <em>Manage → Log Apple Pay Automatically</em>.",
     versions: ["iOS 27", "iOS 26"],
@@ -305,6 +320,121 @@ const en: Dictionary = {
       },
     ],
   },
+  reports: {
+    crumb: "Expense reports",
+    title: "Free expense report app for iPhone: reports as PDF – My Budget",
+    description: "Photograph receipts on the go, then one tap: My Budget turns them into an expense report as a PDF for accounting. Free, no account, no subscription.",
+    kicker: "Expense reports",
+    heading: "Expense reports from your iPhone",
+    lead: "You photograph receipts on the go. At the end, one tap turns them into the report for accounting: a PDF with every receipt. Free, and in the same app as your personal budget.",
+    pills: ["Free", "PDF with every receipt", "No account"],
+    phoneAlt: "The Reports tab: an open report of $311.50 with four expenses. Two notes show what’s still missing, with the Submit button below.",
+    cta: "How it works",
+    stepsTitle: "From receipt to report",
+    stepsIntro: "There is always one open report. It collects until you submit it.",
+    steps: [
+      {
+        title: "Turn on expense reports",
+        text: "In the app, turn on the module under <em>Manage → Expense Reports</em>. A Reports tab then appears at the bottom. Enter your name and the recipient once; both appear on every report.",
+        warn: null,
+        mock: "<b>Manage › Expense Reports</b> <div class=\"mk-row hint\">Expense Reports<span class=\"mk-switch\"></span></div> <div class=\"mk-row\">Your name<span class=\"end\">Alex Example</span></div> <div class=\"mk-row\">Recipient<span class=\"end\">Accounting, Example Inc.</span></div>",
+        cards: false,
+      },
+      {
+        title: "Collect receipts",
+        text: "In the Reports tab, tap ＋ and pick what you have at hand. When you scan, the app reads total and date. An Apple Pay payment can also be marked as business under “To Review”.",
+        warn: null,
+        mock: "<b>What Would You Like to Add?</b> <div class=\"mk-row\"><span><b>Scan Receipt</b><small>With the camera – total and date are recognized.</small></span></div> <div class=\"mk-row\"><span><b>Choose from Photos</b><small>A picture of the receipt from your library.</small></span></div> <div class=\"mk-row\"><span><b>PDF or File</b><small>An invoice, such as a PDF from an email.</small></span></div> <div class=\"mk-row\"><span><b>Enter Manually</b><small>No receipt – enter the amount yourself.</small></span></div> <div class=\"mk-row\"><span><b>Existing Expense</b><small>Use an expense you’ve already logged.</small></span></div>",
+        cards: false,
+      },
+      {
+        title: "Fill in what’s missing",
+        text: "The app shows what accounting would still miss: a receipt, the purpose or, for a business meal, who attended. Tap the note to go to the expense.",
+        warn: null,
+        mock: "<div class=\"mk-row\"><span><b>Taxi</b><small>Oct 5 · Travel</small></span><span class=\"end todo\">Purpose missing</span></div> <div class=\"mk-row\"><span><b>Client lunch</b><small>Oct 4 · Entertainment</small></span><span class=\"end todo\">No receipt</span></div> <div class=\"mk-row\"><span><b>Hotel Midtown</b><small>Oct 4 · Lodging</small></span><span class=\"end\">Receipt ✓</span></div>",
+        cards: false,
+      },
+      {
+        title: "Submit",
+        text: "Submit creates the report: a PDF with a cover page, the table and every receipt, numbered. If you like, the table as CSV and the original files as a ZIP come along. You send it by email or save it to Files.",
+        warn: null,
+        mock: "<div class=\"mk-row\">PDF report<span class=\"end\">always included</span></div> <div class=\"mk-row\">Table (CSV)<span class=\"mk-switch\"></span></div> <div class=\"mk-row\">Original Files (ZIP)<span class=\"mk-switch\"></span></div> <span class=\"mk-btn\">Share</span>",
+        cards: false,
+      },
+      {
+        title: "Reimbursed",
+        text: "Once the money has arrived, you mark the report as reimbursed. It stays under Past Reports, and new expenses go into the next one.",
+        warn: null,
+        mock: "<b>Past Reports</b> <div class=\"mk-row\"><span><b>Expenses October</b><small>4 expenses · $311.50</small></span><span class=\"end\">Reimbursed</span></div>",
+        cards: true,
+      },
+    ],
+    factsTitle: "Good to know",
+    factsIntro: "Including what the app isn’t meant for.",
+    tiles: [
+      {
+        title: "Doesn’t count toward your budget",
+        text: "Business expenses are paid back to you, so they don’t count toward your monthly budget. If you want them to, change it under <em>Manage → Expense Reports</em>.",
+      },
+      {
+        title: "Foreign currencies too",
+        text: "Expenses abroad you log in the local currency. My Budget converts them at the European Central Bank’s reference rate for the day of the expense.",
+      },
+      {
+        title: "Travel, entertainment, lodging",
+        text: "Every expense gets its type and purpose. For a business meal, you note who attended.",
+      },
+      {
+        title: "Subscriptions for work",
+        text: "Recurring bills can be business expenses too, such as a subscription your company reimburses.",
+      },
+      {
+        title: "Receipts stay with you",
+        text: "Receipts live on your device and, if you use iCloud, in your private iCloud. The report only exists once you create it, and you decide who gets it.",
+      },
+      {
+        title: "What the app isn’t",
+        text: "Not a tool for whole companies: there’s no approval by managers and no link to accounting software. What you get is a PDF, with a CSV table if you like.",
+      },
+    ],
+  },
+  free: {
+    crumb: "No bank linking",
+    title: "Budget app without bank linking, free – My Budget",
+    description: "My Budget is a free budget planner for iPhone and iPad: no bank linking, no sign-up, no subscription and no ads. Your data stays with you.",
+    kicker: "Free and private",
+    heading: "A budget app without bank linking",
+    lead: "My Budget needs no access to your bank account and no sign-up. You log what you spend, or let Apple Pay do it for you. The app is free, with no subscription and no ads.",
+    pills: ["Free", "No subscription", "No ads"],
+    sectionTitle: "What that means",
+    sectionIntro: "Including what the app can’t do.",
+    tiles: [
+      {
+        title: "No connection to your bank",
+        text: "My Budget never asks for bank credentials and doesn’t read your transactions. What’s in your budget is what you entered yourself or paid with Apple Pay.",
+      },
+      {
+        title: "Still not all by hand",
+        text: "An automation logs Apple Pay payments on its own, <a href=\"/en/apple-pay\">here’s how to set it up</a>. Recurring bills like rent and subscriptions you add once. Receipts you photograph, and they’re read right on your device.",
+      },
+      {
+        title: "Free, no subscription",
+        text: "The app costs nothing. There are no in-app purchases, no pro version and no ads.",
+      },
+      {
+        title: "No sign-up",
+        text: "You don’t need a user account or an email address. Download the app and start.",
+      },
+      {
+        title: "Your data stays with you",
+        text: "Your entries live on your device and, if you use iCloud, in your private iCloud. We run no server and can’t see them. The app contains no analytics or tracking tools.",
+      },
+      {
+        title: "What the app can’t do",
+        text: "My Budget doesn’t import bank transactions. Transfers, direct debits and card payments without Apple Pay you enter yourself or add as recurring bills. The app is for iPhone and iPad, not for Android.",
+      },
+    ],
+  },
   help: {
     title: "Help",
     intro: "Answers to common questions. And if something doesn’t work, just write to us.",
@@ -315,22 +445,26 @@ const en: Dictionary = {
       },
       {
         q: "How are Apple Pay payments logged automatically?",
-        a: "<p>With an automation that you set up once in the Shortcuts app. The steps are above under <a href=\"#apple-pay\">Set up Apple Pay</a>; in the app, <em>Manage → Log Apple Pay Automatically</em> walks you through the same steps.</p> <p>On iOS 27, step 3 is the one that matters: tap the “Automation” filter first, or the search won’t find the “Wallet” trigger. On iOS 26, it’s step 4: choose “Create New Shortcut”, not “My Budget” further down – otherwise the connected fields are missing.</p>",
+        a: "<p>With an automation that you set up once in the Shortcuts app. The steps are in the guide <a href=\"/en/apple-pay\">Set up Apple Pay</a>; in the app, <em>Manage → Log Apple Pay Automatically</em> walks you through the same steps.</p> <p>On iOS 27, step 3 is the one that matters: tap the “Automation” filter first, or the search won’t find the “Wallet” trigger. On iOS 26, it’s step 4: choose “Create New Shortcut”, not “My Budget” further down – otherwise the connected fields are missing.</p>",
       },
       {
         q: "How do I assign several cards?",
+        guide: true,
         a: "<p>One automation covers all your cards. In the action, connect the “Card” field as well. Every card you pay with then appears under <em>Manage → Log Apple Pay Automatically → Your Cards</em>. Choose its payment method there once, and My Budget files every payment made with that card correctly – including those still waiting under “To Review”.</p> <p>You can also assign a new card right under “To Review”.</p>",
       },
       {
         q: "What if the automation doesn’t run?",
+        guide: true,
         a: "<ul> <li>Only paying with your iPhone at checkout triggers the automation – not paying with Apple Watch, and not online purchases.</li> <li>On iOS 27, “Automation” must be turned on in the trigger; on iOS 26, “Run Immediately” must be selected in the automation.</li> <li>Wallet needs cellular data: iOS Settings → “Cellular” → turn on “Wallet”.</li> <li>In My Budget, <em>Manage → Log Apple Pay Automatically</em> shows at the top when a payment last arrived and whether the merchant and card came with it.</li> </ul>",
       },
       {
         q: "Why does trying it with ▶ show an error?",
+        guide: true,
         a: "<p>No. With ▶, the automation runs without a real payment, so Wallet provides no amount and My Budget reports an error. With a real payment made with your iPhone, the amount, merchant and card come along.</p> <p>To try it out, <em>Manage → Log Apple Pay Automatically → Create Test Expense</em> creates a payment that arrives under “To Review” just like a real one.</p>",
       },
       {
         q: "Why is a payment under “To Review”?",
+        guide: true,
         a: "<p>The iOS automation also reports payments that were declined. That’s why automatically logged payments land under “To Review” first and only count toward your monthly total once you confirm them.</p> <p>If you correct the category or payment method while reviewing, My Budget remembers the merchant and files it correctly on your next purchase. If the automation runs twice, the same amount at the same merchant within five minutes is logged only once.</p>",
       },
       {
@@ -347,7 +481,7 @@ const en: Dictionary = {
       },
       {
         q: "Can I submit expense reports to accounting?",
-        a: "<p>Yes. Turn on the module under <em>Manage → Expense Reports</em>. A separate tab then collects receipts and expenses: take a photo of a receipt, add a photo or PDF from Files, enter one by hand, or mark an Apple Pay payment as business under “To Review”. One tap turns them into the report: a PDF with a cover page, the table and every receipt, plus the table as CSV and the original files as a ZIP – to share by email or save to Files.</p> <p>Business expenses are reimbursed, so they don’t count toward your budget – unless you want them to. What was submitted and reimbursed stays on record, and a new report starts for the next trip.</p>",
+        a: "<p>Yes, <a href=\"/en/expense-reports\">here’s how expense reports work</a>. Turn on the module under <em>Manage → Expense Reports</em>. A separate tab then collects receipts and expenses: take a photo of a receipt, add a photo or PDF from Files, enter one by hand, or mark an Apple Pay payment as business under “To Review”. One tap turns them into the report: a PDF with a cover page, the table and every receipt, plus the table as CSV and the original files as a ZIP – to share by email or save to Files.</p> <p>Business expenses are reimbursed, so they don’t count toward your budget – unless you want them to. What was submitted and reimbursed stays on record, and a new report starts for the next trip.</p>",
       },
       {
         q: "How accurately are receipts recognized?",
@@ -375,7 +509,7 @@ const en: Dictionary = {
       },
       {
         q: "Does My Budget connect to my bank?",
-        a: "<p>No. My Budget is a personal budget planner. The app doesn’t need bank credentials, doesn’t connect to any bank and never moves money.</p>",
+        a: "<p>No. My Budget is a personal budget planner. The app doesn’t need bank credentials, doesn’t connect to any bank and never moves money. More under <a href=\"/en/no-bank-linking\">a budget app without bank linking</a>.</p>",
       },
       {
         q: "Which devices are supported?",

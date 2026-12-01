@@ -22,6 +22,9 @@ export default function Privacy({ lang, t }: { lang: Language; t: Dictionary }) 
           ))}
         </div>
         <p className="privat-link">
+          <a href={paths.free(lang)}>
+            {t.free.heading} <Icon name="arrow" />
+          </a>
           <a href={paths.privacy(lang)}>
             {t.privacy.link} <Icon name="arrow" />
           </a>

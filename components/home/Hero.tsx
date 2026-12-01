@@ -11,10 +11,16 @@ export default function Hero({ lang, t }: { lang: Language; t: Dictionary }) {
     <div className="hero" id="top">
       <div className="wrap hero-grid">
         <div>
-          <p className="eyebrow">
-            <AppIcon size={56} className="app-icon" /> {t.hero.eyebrow}
-          </p>
-          <h1>{t.hero.title}</h1>
+          {/* Eine Überschrift aus beiden Zeilen: Suchmaschinen lesen so auch „Haushaltsbuch“
+              darin, das Aussehen bleibt, wie es war. */}
+          <h1>
+            <span>
+              <span className="eyebrow">
+                <AppIcon size={56} className="app-icon" /> {t.hero.eyebrow}
+              </span>
+            </span>{" "}
+            <span className="hero-title">{t.hero.title}</span>
+          </h1>
           <p className="lead" dangerouslySetInnerHTML={{ __html: t.hero.lead }} />
           <ul className="pills">
             {t.hero.pills.map((pill) => (

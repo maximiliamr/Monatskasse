@@ -86,6 +86,15 @@ export function llmsTxt(): string {
     const t = dictionary(l);
     out.push(`- [${t.meta.title}](${absolute(paths.markdown(l))}): ${languageName(l, fallbackLanguage)} home page with features, setup guide and FAQ (Markdown; HTML at ${absolute(paths.home(l))})`);
   }
+  for (const l of languages) {
+    out.push(`- [${dictionary(l).applePay.page.heading}](${absolute(paths.applePay(l))}): step-by-step guide in ${languageName(l, fallbackLanguage)} for logging Apple Pay payments automatically with a Shortcuts automation (iOS 27 and iOS 26)`);
+  }
+  for (const l of languages) {
+    out.push(`- [${dictionary(l).free.heading}](${absolute(paths.free(l))}): ${languageName(l, fallbackLanguage)} page on what the app costs (nothing), that it needs no bank linking or sign-up, where data is stored, and what it cannot do`);
+  }
+  for (const l of languages) {
+    out.push(`- [${dictionary(l).reports.heading}](${absolute(paths.reports(l))}): ${languageName(l, fallbackLanguage)} page on expense reports – collecting receipts, what the PDF report contains, and what the module is not meant for`);
+  }
   for (const l of languagesWithPolicy()) {
     out.push(`- [${dictionary(l).privacyPage.title}](${absolute(paths.privacy(l))}): privacy policy in ${languageName(l, fallbackLanguage)}`);
   }

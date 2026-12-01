@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { Language } from "@/i18n/config";
+import { paths, type Language } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
 import { Icon, type IconName } from "../IconSprite";
 import Phone from "../Phone";
@@ -44,6 +44,14 @@ export default function Features({ lang, t }: { lang: Language; t: Dictionary })
                     </li>
                   ))}
                 </ul>
+                {/* Die Apple-Pay-Zeile führt zur Anleitung auf ihrer eigenen Seite. */}
+                {layout.image === "apple-pay.jpg" && (
+                  <p className="row-link">
+                    <a href={paths.applePay(lang)}>
+                      {t.applePay.title} <Icon name="arrow" />
+                    </a>
+                  </p>
+                )}
               </div>
               <figure className="media">
                 <Phone lang={lang} file={layout.image} alt={row.alt} sizes="(max-width: 405px) 74vw, 300px" />

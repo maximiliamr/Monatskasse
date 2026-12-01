@@ -48,7 +48,8 @@ export interface Dictionary {
     ogDescription: string;
     ogImageAlt: string;
   };
-  nav: { label: string; skip: string; features: string; privacy: string; help: string };
+  /** `applePay` und `free` führen zu den Unterseiten; `menu` beschriftet den Menüknopf auf schmalen Bildschirmen. */
+  nav: { label: string; skip: string; features: string; privacy: string; help: string; applePay: string; reports: string; free: string; menu: string };
   /** Sprungmarken der Abschnitte, in der Sprache der Seite. */
   ids: { features: string; devices: string; privacy: string; applePay: string; help: string; contact: string };
   language: {
@@ -76,6 +77,20 @@ export interface Dictionary {
   details: { title: string; intro: Html; tiles: Six<Tile> };
   privacy: { title: string; intro: Html; tiles: Four<Tile>; link: string };
   applePay: {
+    /** Die eigene Seite der Anleitung: Titel und Beschreibung für Suchmaschinen, Überschrift, Einstieg. */
+    page: {
+      title: string;
+      description: string;
+      kicker: string;
+      heading: string;
+      lead: Html;
+      pills: [string, string, string];
+      /** Knopf im Kopfbereich, der zu den Schritten springt. */
+      cta: string;
+      stepsTitle: string;
+      /** Überschrift über den Fragen zur Automation (help.faq mit `guide`). */
+      faqTitle: string;
+    };
     title: string;
     intro: Html;
     /** Beschriftung der beiden Knöpfe: iOS 27, iOS 26. */
@@ -86,7 +101,42 @@ export interface Dictionary {
     ios27: GuideStep[];
     ios26: GuideStep[];
   };
-  help: { title: string; intro: Html; faq: { q: string; a: Html }[] };
+  /** `guide`: Die Frage gehört zur Apple-Pay-Anleitung und steht auf deren Seite statt auf der Startseite. */
+  help: { title: string; intro: Html; faq: { q: string; a: Html; guide?: boolean }[] };
+  /** Die Seite „Spesen“: wie eine Abrechnung entsteht, Schritt für Schritt. */
+  reports: {
+    /** Kurzname für Brotkrumen. */
+    crumb: string;
+    title: string;
+    description: string;
+    kicker: string;
+    heading: string;
+    lead: Html;
+    pills: [string, string, string];
+    phoneAlt: string;
+    /** Knopf im Kopfbereich, der zu den Schritten springt. */
+    cta: string;
+    stepsTitle: string;
+    stepsIntro: Html;
+    steps: GuideStep[];
+    factsTitle: string;
+    factsIntro: Html;
+    tiles: Six<Tile>;
+  };
+  /** Die Seite „Ohne Kontoanbindung“: kostenlos, ohne Bankzugang, ohne Registrierung. */
+  free: {
+    /** Kurzname für Fusszeile und Brotkrumen. */
+    crumb: string;
+    title: string;
+    description: string;
+    kicker: string;
+    heading: string;
+    lead: Html;
+    pills: [string, string, string];
+    sectionTitle: string;
+    sectionIntro: Html;
+    tiles: Six<Tile>;
+  };
   contact: { title: string; text: Html; button: string; small: Html };
   footer: { appStore: string; privacy: string; help: string; contact: string; copyright: string; fine: Html };
   privacyPage: { title: string; description: string; home: string };

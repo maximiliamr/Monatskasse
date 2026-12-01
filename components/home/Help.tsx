@@ -9,7 +9,7 @@ export default function Help({ t }: { t: Dictionary }) {
           <p dangerouslySetInnerHTML={{ __html: t.help.intro }} />
         </div>
         <div className="faq">
-          {t.help.faq.map((item) => (
+          {t.help.faq.filter((item) => !item.guide).map((item) => (
             <details key={item.q}>
               <summary>{item.q}</summary>
               <div dangerouslySetInnerHTML={{ __html: item.a }} />

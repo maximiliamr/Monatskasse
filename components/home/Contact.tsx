@@ -7,13 +7,20 @@ export default function Contact({ lang, t }: { lang: Language; t: Dictionary }) 
     <section className="kontakt" id={t.ids.contact}>
       <div className="wrap">
         <div className="kontakt-card">
-          <h2>{t.contact.title}</h2>
-          <p dangerouslySetInnerHTML={{ __html: t.contact.text }} />
-          <a className="btn btn-accent" href={`mailto:${site.email}?subject=${encodeURIComponent(lang.appName)}`}>
-            <Icon name="mail" />
-            {t.contact.button}
-          </a>
-          <p className="small" dangerouslySetInnerHTML={{ __html: t.contact.small }} />
+          <div className="kontakt-main">
+            <div>
+              <h2>{t.contact.title}</h2>
+              <p dangerouslySetInnerHTML={{ __html: t.contact.text }} />
+            </div>
+            <a className="btn btn-light" href={`mailto:${site.email}?subject=${encodeURIComponent(lang.appName)}`}>
+              <Icon name="mail" />
+              {t.contact.button}
+            </a>
+          </div>
+          <p className="small">
+            <Icon name="share" />
+            <span dangerouslySetInnerHTML={{ __html: t.contact.small }} />
+          </p>
         </div>
       </div>
     </section>

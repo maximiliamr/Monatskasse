@@ -31,11 +31,17 @@ export const site = {
   /** Apple-ID der App aus App Store Connect. */
   appStoreId: registry.appStoreId as string | null,
   /**
-   * Bewertung im App Store, von Hand gepflegt. Erst damit beschreiben die strukturierten
-   * Daten die App als MobileApplication – Google verlangt dafür eine Bewertung.
+   * Bewertung im App Store je Storefront („de“, „us“ …), von Hand gepflegt. Erst damit
+   * beschreiben die strukturierten Daten die App als MobileApplication – Google verlangt
+   * dafür eine Bewertung. Jeder Store zählt seine eigenen Bewertungen.
    */
-  appStoreRating: registry.appStoreRating as { ratingValue: number; ratingCount: number } | null,
+  appStoreRating: registry.appStoreRating as Record<string, { ratingValue: number; ratingCount: number }> | null,
 };
+
+/** Die Bewertung im Store der Sprache – oder keine, solange dort niemand bewertet hat. */
+export function appStoreRating(lang: Language): { ratingValue: number; ratingCount: number } | null {
+  return site.appStoreRating?.[lang.appStore] ?? null;
+}
 
 /** Die Seite der App im App Store, in der Storefront der Sprache. */
 export function appStoreUrl(lang: Language): string | null {
@@ -79,15 +85,24 @@ export const paths = {
     const policy = language(lang.privacyPolicy);
     return policy.code === defaultLanguage.code ? "/datenschutz" : `/${policy.code}/privacy`;
   },
+  applePay(lang: Language): string {
+    return lang.code === defaultLanguage.code ? "/apple-pay" : `/${lang.code}/apple-pay`;
+  },
+  reports(lang: Language): string {
+    return lang.code === defaultLanguage.code ? "/spesen" : `/${lang.code}/expense-reports`;
+  },
+  free(lang: Language): string {
+    return lang.code === defaultLanguage.code ? "/ohne-kontoanbindung" : `/${lang.code}/no-bank-linking`;
+  },
   markdown(lang: Language): string {
     return lang.code === defaultLanguage.code ? "/index.md" : `/${lang.code}/index.md`;
   },
 };
 
-export type PageKind = "home" | "privacy";
+export type PageKind = "home" | "privacy" | "applePay" | "reports" | "free";
 
 export function pathFor(kind: PageKind, lang: Language): string {
-  return kind === "home" ? paths.home(lang) : paths.privacy(lang);
+  return paths[kind](lang);
 }
 
 export function absolute(path: string): string {

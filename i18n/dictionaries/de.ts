@@ -4,9 +4,9 @@ import type { Dictionary } from "../types";
 
 const de: Dictionary = {
   meta: {
-    title: "Monatskasse – Haushaltsbuch für iPhone und iPad",
+    title: "Monatskasse – kostenloses Haushaltsbuch für iPhone und iPad",
     description: "Monatskasse ist das kostenlose Haushaltsbuch für iPhone und iPad: Ausgaben in Sekunden erfassen, Fixkosten automatisch buchen. Ohne Konto, ohne Werbung.",
-    ogTitle: "Monatskasse – Haushaltsbuch für iPhone und iPad",
+    ogTitle: "Monatskasse – kostenloses Haushaltsbuch für iPhone und iPad",
     ogDescription: "Budget, Ausgaben und Fixkosten auf einen Blick. Ohne Konto, ohne Werbung, ohne Tracking.",
     ogImageAlt: "Monatskasse auf dem iPhone: Übersicht und Analyse eines Monats",
   },
@@ -16,6 +16,10 @@ const de: Dictionary = {
     features: "Funktionen",
     privacy: "Privatsphäre",
     help: "Hilfe",
+    applePay: "Apple Pay",
+    reports: "Spesen",
+    free: "Kostenlos & privat",
+    menu: "Menü",
   },
   ids: {
     features: "funktionen",
@@ -35,7 +39,7 @@ const de: Dictionary = {
     },
   },
   hero: {
-    eyebrow: "Haushaltsbuch für iPhone und iPad",
+    eyebrow: "Kostenloses Haushaltsbuch für iPhone und iPad",
     title: "Wie viel ist diesen Monat noch übrig?",
     lead: "Monatskasse zeigt dir, was du ausgegeben hast und was bis zum Monatsende bleibt. Ausgaben trägst du in Sekunden ein, Fixkosten bucht die App von selbst.",
     pills: ["Kein Konto", "Keine Werbung", "Kein Tracking"],
@@ -58,7 +62,7 @@ const de: Dictionary = {
           "Rechnung geteilt? Teile durch die Anzahl Personen oder trag deinen Anteil ein, auch nachträglich bei einer Apple-Pay-Zahlung",
           "Zahlungen im Ausland erfasst du in der fremden Währung. Monatskasse rechnet mit dem Tageskurs der Europäischen Zentralbank um und merkt sich, was du bezahlt hast",
           "Gehört ein gescannter Beleg zu Fixkosten oder einer Apple-Pay-Zahlung, die schon da ist, hängt Monatskasse ihn auf Wunsch dort an, statt doppelt zu zählen",
-          "Spesen? Belege sammeln und mit einem Tipp als Abrechnung an die Buchhaltung geben: ein PDF mit allen Belegen, dazu Tabelle und Originaldateien. Auch Fixkosten lassen sich als Spesen führen, etwa ein Abo fürs Geschäft",
+          "Spesen? Belege sammeln und mit einem Tipp als Abrechnung an die Buchhaltung geben: ein PDF mit allen Belegen, dazu Tabelle und Originaldateien. Auch Fixkosten lassen sich als Spesen führen, etwa ein Abo fürs Geschäft. <a href=\"/spesen\">So funktionieren Spesen</a>",
           "Auch mit Siri, mit Kurzbefehlen oder über den Knopf im Kontrollzentrum",
         ],
         alt: "Beleg prüfen: Ein Kassenzettel über 16,76 € ist erkannt, die vier Positionen ergeben genau die Summe, als Kategorie ist Lebensmittel vorgeschlagen.",
@@ -68,7 +72,7 @@ const de: Dictionary = {
         title: "Apple Pay trägt sich selbst ein",
         text: "Richte einmal eine Automation in der Kurzbefehle-App ein, eine für alle Karten. Danach landen Zahlungen mit Apple Pay von selbst in Monatskasse, mit Betrag, Händler und Karte.",
         checks: [
-          "Die App führt dich Schritt für Schritt durch die Einrichtung. <a href=\"#apple-pay\">Die Anleitung steht auch hier</a>",
+          "Die App führt dich Schritt für Schritt durch die Einrichtung. <a href=\"/apple-pay\">Die Anleitung steht auch hier</a>",
           "Jede Karte bekommt ihre Zahlart: einmal zugeordnet, immer richtig gebucht",
           "Zur Sicherheit erst unter „Zu prüfen“, denn iOS meldet auch abgelehnte Zahlungen",
         ],
@@ -130,7 +134,7 @@ const de: Dictionary = {
       },
       {
         title: "Siri und Kurzbefehle",
-        text: "„Ausgabe in Monatskasse erfassen“ – oder frag nach deinem Monatsstand.",
+        text: "„Ausgabe in Monatskasse erfassen“ – und dann einfach sagen, was es war: „12,50 bei Migros für Lebensmittel“. Oder frag nach deinem Monatsstand.",
       },
       {
         title: "Deine Kategorien",
@@ -170,6 +174,17 @@ const de: Dictionary = {
     link: "Datenschutzerklärung lesen",
   },
   applePay: {
+    page: {
+      title: "Apple Pay automatisch im Haushaltsbuch erfassen – Monatskasse",
+      description: "Mit dem iPhone bezahlt, schon eingetragen: So richtest du die Automation in der Kurzbefehle-App ein. Schritt für Schritt für iOS 27 und iOS 26.",
+      kicker: "Anleitung",
+      heading: "Apple-Pay-Zahlungen automatisch erfassen",
+      lead: "Du bezahlst mit dem iPhone, und die Zahlung steht in Monatskasse: mit Betrag, Händler und Karte. Dafür richtest du einmal eine Automation in der Kurzbefehle-App ein.",
+      pills: ["Einmal einrichten", "Eine Automation für alle Karten", "Ohne Bankzugang"],
+      cta: "Zur Anleitung",
+      stepsTitle: "So richtest du es ein",
+      faqTitle: "Wenn etwas nicht klappt",
+    },
     title: "Apple Pay einrichten",
     intro: "Einmalig, in der Kurzbefehle-App. Die Schritte hängen von der iOS-Version ab. Auf dem iPhone zeigt dir Monatskasse unter <em>Verwalten → Apple Pay automatisch erfassen</em> gleich die passenden.",
     versions: ["iOS 27", "iOS 26"],
@@ -310,6 +325,121 @@ const de: Dictionary = {
       },
     ],
   },
+  reports: {
+    crumb: "Spesen",
+    title: "Spesen-App fürs iPhone, kostenlos: Abrechnung als PDF – Monatskasse",
+    description: "Belege unterwegs fotografieren, am Ende ein Tipp: Monatskasse macht daraus eine Spesenabrechnung als PDF für die Buchhaltung. Kostenlos, ohne Konto, ohne Abo.",
+    kicker: "Spesen",
+    heading: "Spesenabrechnung mit dem iPhone",
+    lead: "Belege fotografierst du unterwegs. Am Ende macht ein Tipp daraus die Abrechnung für die Buchhaltung: ein PDF mit allen Belegen. Kostenlos und in derselben App wie dein privates Haushaltsbuch.",
+    pills: ["Kostenlos", "PDF mit allen Belegen", "Ohne Konto"],
+    phoneAlt: "Der Reiter „Spesen“: eine offene Abrechnung über 311,50 € mit vier Buchungen. Zwei Hinweise zeigen, was noch fehlt, darunter der Knopf „Einreichen“.",
+    cta: "So funktioniert es",
+    stepsTitle: "Von der Quittung zur Abrechnung",
+    stepsIntro: "Es gibt immer eine offene Abrechnung. Sie sammelt, bis du sie einreichst.",
+    steps: [
+      {
+        title: "Spesen einschalten",
+        text: "Schalte in der App unter <em>Verwalten → Spesen</em> das Modul ein. Unten erscheint dann der Reiter „Spesen“. Trag einmal deinen Namen und den Empfänger ein, beides steht später auf jeder Abrechnung.",
+        warn: null,
+        mock: "<b>Verwalten › Spesen</b> <div class=\"mk-row hint\">Spesen abrechnen<span class=\"mk-switch\"></span></div> <div class=\"mk-row\">Dein Name<span class=\"end\">Anna Beispiel</span></div> <div class=\"mk-row\">Empfänger<span class=\"end\">Buchhaltung Muster AG</span></div>",
+        cards: false,
+      },
+      {
+        title: "Belege sammeln",
+        text: "Tippe im Reiter „Spesen“ auf ＋ und wähle, was du gerade hast. Beim Scannen erkennt die App Summe und Datum. Auch eine Zahlung mit Apple Pay lässt sich unter „Zu prüfen“ als Spese markieren.",
+        warn: null,
+        mock: "<b>Was möchtest du hinzufügen?</b> <div class=\"mk-row\"><span><b>Beleg scannen</b><small>Mit der Kamera – Summe und Datum werden erkannt.</small></span></div> <div class=\"mk-row\"><span><b>Aus Fotos wählen</b><small>Ein Bild des Belegs aus deiner Mediathek.</small></span></div> <div class=\"mk-row\"><span><b>PDF oder Datei</b><small>Eine Rechnung, etwa ein PDF aus einer Mail.</small></span></div> <div class=\"mk-row\"><span><b>Manuell erfassen</b><small>Ohne Beleg – Betrag selbst eintragen.</small></span></div> <div class=\"mk-row\"><span><b>Bestehende Buchung</b><small>Eine schon erfasste Ausgabe übernehmen.</small></span></div>",
+        cards: false,
+      },
+      {
+        title: "Nachtragen, was fehlt",
+        text: "Die App zeigt, was die Buchhaltung noch vermissen würde: einen Beleg, den Zweck oder bei einer Bewirtung, wer dabei war. Ein Tipp auf den Hinweis führt zur Buchung.",
+        warn: null,
+        mock: "<div class=\"mk-row\"><span><b>Taxi</b><small>5. Okt. · Reise</small></span><span class=\"end todo\">Zweck fehlt</span></div> <div class=\"mk-row\"><span><b>Mittagessen mit Kunde</b><small>4. Okt. · Bewirtung</small></span><span class=\"end todo\">Beleg fehlt</span></div> <div class=\"mk-row\"><span><b>Hotel Stadtmitte</b><small>4. Okt. · Unterkunft</small></span><span class=\"end\">Beleg ✓</span></div>",
+        cards: false,
+      },
+      {
+        title: "Einreichen",
+        text: "„Einreichen“ erstellt die Abrechnung: ein PDF mit Deckblatt, Tabelle und allen Belegen, nummeriert. Auf Wunsch kommen die Tabelle als CSV und die Originaldateien als ZIP dazu. Du schickst sie per Mail oder sicherst sie in „Dateien“.",
+        warn: null,
+        mock: "<div class=\"mk-row\">PDF-Abrechnung<span class=\"end\">immer dabei</span></div> <div class=\"mk-row\">Tabelle (CSV)<span class=\"mk-switch\"></span></div> <div class=\"mk-row\">Originaldateien (ZIP)<span class=\"mk-switch\"></span></div> <span class=\"mk-btn\">Teilen</span>",
+        cards: false,
+      },
+      {
+        title: "Erstattet",
+        text: "Ist das Geld da, vermerkst du die Abrechnung als erstattet. Sie bleibt unter „Frühere Abrechnungen“, und neue Spesen kommen in die nächste.",
+        warn: null,
+        mock: "<b>Frühere Abrechnungen</b> <div class=\"mk-row\"><span><b>Spesen Oktober</b><small>4 Buchungen · 311,50 €</small></span><span class=\"end\">Erstattet</span></div>",
+        cards: true,
+      },
+    ],
+    factsTitle: "Gut zu wissen",
+    factsIntro: "Auch das, wofür die App nicht gedacht ist.",
+    tiles: [
+      {
+        title: "Zählt nicht zum Budget",
+        text: "Spesen bekommst du zurück. Sie zählen deshalb nicht zu deinem Monatsbudget. Wenn du es anders willst, stellst du das unter <em>Verwalten → Spesen</em> um.",
+      },
+      {
+        title: "Auch in fremder Währung",
+        text: "Auslagen im Ausland erfasst du in der Währung vor Ort. Monatskasse rechnet mit dem Referenzkurs der Europäischen Zentralbank vom Tag der Ausgabe um.",
+      },
+      {
+        title: "Reise, Bewirtung, Unterkunft",
+        text: "Jede Spese bekommt ihre Art und ihren Zweck. Bei einer Bewirtung trägst du ein, wer dabei war.",
+      },
+      {
+        title: "Abos fürs Geschäft",
+        text: "Auch Fixkosten lassen sich als Spesen führen, etwa ein Abo, das dir die Firma erstattet.",
+      },
+      {
+        title: "Belege bleiben bei dir",
+        text: "Belege liegen auf deinem Gerät und, wenn du iCloud nutzt, in deiner privaten iCloud. Die Abrechnung entsteht erst, wenn du sie erstellst, und du entscheidest, an wen sie geht.",
+      },
+      {
+        title: "Was die App nicht ist",
+        text: "Kein Werkzeug für ganze Firmen: Es gibt keine Freigabe durch Vorgesetzte und keine Anbindung an eine Buchhaltungssoftware. Heraus kommt ein PDF, auf Wunsch mit CSV-Tabelle.",
+      },
+    ],
+  },
+  free: {
+    crumb: "Ohne Kontoanbindung",
+    title: "Haushaltsbuch-App ohne Kontoanbindung, kostenlos – Monatskasse",
+    description: "Monatskasse ist ein kostenloses Haushaltsbuch für iPhone und iPad: ohne Kontoanbindung, ohne Registrierung, ohne Abo und ohne Werbung. Deine Daten bleiben bei dir.",
+    kicker: "Kostenlos und privat",
+    heading: "Haushaltsbuch-App ohne Kontoanbindung",
+    lead: "Monatskasse braucht keinen Zugang zu deinem Bankkonto und keine Registrierung. Du trägst ein, was du ausgibst, oder lässt Apple Pay das übernehmen. Die App ist kostenlos, ohne Abo und ohne Werbung.",
+    pills: ["Kostenlos", "Ohne Abo", "Ohne Werbung"],
+    sectionTitle: "Was das genau heißt",
+    sectionIntro: "Auch das, was die App nicht kann.",
+    tiles: [
+      {
+        title: "Keine Verbindung zur Bank",
+        text: "Monatskasse fragt nie nach Bankzugangsdaten und liest keine Kontoumsätze. Was im Haushaltsbuch steht, hast du selbst eingetragen oder mit Apple Pay bezahlt.",
+      },
+      {
+        title: "Trotzdem nicht alles von Hand",
+        text: "Zahlungen mit Apple Pay trägt eine Automation von selbst ein, <a href=\"/apple-pay\">so richtest du sie ein</a>. Fixkosten wie Miete und Abos legst du einmal an. Kassenbelege fotografierst du, gelesen werden sie direkt auf dem Gerät.",
+      },
+      {
+        title: "Kostenlos, ohne Abo",
+        text: "Die App kostet nichts. Es gibt keine In-App-Käufe, keine Pro-Version und keine Werbung.",
+      },
+      {
+        title: "Ohne Registrierung",
+        text: "Du brauchst kein Benutzerkonto und keine E-Mail-Adresse. App laden und loslegen.",
+      },
+      {
+        title: "Deine Daten bleiben bei dir",
+        text: "Die Einträge liegen auf deinem Gerät und, wenn du iCloud nutzt, in deiner privaten iCloud. Wir betreiben keinen Server und können sie nicht einsehen. In der App stecken keine Analyse- oder Tracking-Werkzeuge.",
+      },
+      {
+        title: "Was die App nicht kann",
+        text: "Kontoumsätze importiert Monatskasse nicht. Überweisungen, Lastschriften und Kartenzahlungen ohne Apple Pay trägst du selbst ein oder legst sie als Fixkosten an. Die App gibt es für iPhone und iPad, nicht für Android.",
+      },
+    ],
+  },
   help: {
     title: "Hilfe",
     intro: "Antworten auf häufige Fragen. Und wenn etwas nicht klappt, schreib uns einfach.",
@@ -320,22 +450,26 @@ const de: Dictionary = {
       },
       {
         q: "Wie werden Zahlungen mit Apple Pay automatisch erfasst?",
-        a: "<p>Mit einer Automation, die du einmal in der Kurzbefehle-App anlegst. Die Schritte stehen oben unter <a href=\"#apple-pay\">Apple Pay einrichten</a>; in der App führt dich <em>Verwalten → Apple Pay automatisch erfassen</em> durch dieselben Schritte.</p> <p>Unter iOS 27 kommt es auf Schritt 3 an: erst den Filter „Automation“ antippen, sonst findet die Suche den Auslöser „Wallet“ nicht. Unter iOS 26 auf Schritt 4: „Neuen Kurzbefehl erstellen“ wählen und nicht weiter unten „Monatskasse“ – sonst fehlen die verbundenen Felder.</p>",
+        a: "<p>Mit einer Automation, die du einmal in der Kurzbefehle-App anlegst. Die Schritte stehen in der Anleitung <a href=\"/apple-pay\">Apple Pay einrichten</a>; in der App führt dich <em>Verwalten → Apple Pay automatisch erfassen</em> durch dieselben Schritte.</p> <p>Unter iOS 27 kommt es auf Schritt 3 an: erst den Filter „Automation“ antippen, sonst findet die Suche den Auslöser „Wallet“ nicht. Unter iOS 26 auf Schritt 4: „Neuen Kurzbefehl erstellen“ wählen und nicht weiter unten „Monatskasse“ – sonst fehlen die verbundenen Felder.</p>",
       },
       {
         q: "Wie ordne ich mehrere Karten zu?",
+        guide: true,
         a: "<p>Eine Automation reicht für alle Karten. Verbinde in der Aktion auch das Feld „Karte“. Jede Karte, mit der du bezahlst, erscheint danach unter <em>Verwalten → Apple Pay automatisch erfassen → Deine Karten</em>. Dort wählst du einmal die Zahlart, und Monatskasse bucht jede Zahlung mit dieser Karte richtig – auch die, die noch unter „Zu prüfen“ warten.</p> <p>Eine neue Karte kannst du auch direkt unter „Zu prüfen“ zuordnen.</p>",
       },
       {
         q: "Was tun, wenn die Automation nicht auslöst?",
+        guide: true,
         a: "<ul> <li>Nur das Bezahlen mit dem iPhone an der Kasse löst die Automation aus – nicht die Apple Watch und keine Online-Käufe.</li> <li>Unter iOS 27 muss im Auslöser „Automation“ eingeschaltet sein, unter iOS 26 muss in der Automation „Sofort ausführen“ gewählt sein.</li> <li>Wallet braucht mobile Daten: iOS-Einstellungen → „Mobilfunk“ → „Wallet“ einschalten.</li> <li>In Monatskasse zeigt <em>Verwalten → Apple Pay automatisch erfassen</em> oben, wann zuletzt eine Zahlung ankam und ob Händler und Karte dabei waren.</li> </ul>",
       },
       {
         q: "Warum kommt beim Ausprobieren mit ▶ ein Fehler?",
+        guide: true,
         a: "<p>Nein. Mit ▶ läuft die Automation ohne echte Zahlung, deshalb liefert Wallet keinen Betrag, und Monatskasse meldet einen Fehler. Bei einer echten Zahlung mit dem iPhone kommen Betrag, Händler und Karte mit.</p> <p>Zum Ausprobieren erzeugt <em>Verwalten → Apple Pay automatisch erfassen → Testbuchung erzeugen</em> eine Zahlung, die genauso unter „Zu prüfen“ ankommt wie eine echte.</p>",
       },
       {
         q: "Warum steht eine Zahlung unter „Zu prüfen“?",
+        guide: true,
         a: "<p>Die Automation von iOS meldet auch Zahlungen, die abgelehnt wurden. Automatisch erfasste Zahlungen landen deshalb zuerst unter „Zu prüfen“ und zählen erst nach deiner Bestätigung zur Monatssumme.</p> <p>Korrigierst du dabei Kategorie oder Zahlart, merkt sich Monatskasse den Händler und ordnet ihn beim nächsten Einkauf selbst richtig zu. Löst die Automation zweimal aus, wird derselbe Betrag beim selben Händler innerhalb von fünf Minuten nur einmal erfasst.</p>",
       },
       {
@@ -352,7 +486,7 @@ const de: Dictionary = {
       },
       {
         q: "Kann ich Spesen für die Buchhaltung abrechnen?",
-        a: "<p>Ja. Schalte unter <em>Verwalten → Spesen</em> das Modul ein. Ein eigener Reiter sammelt dann Belege und Buchungen: Beleg fotografieren, ein Foto oder PDF aus „Dateien“ hinzufügen, von Hand erfassen oder eine Apple-Pay-Zahlung unter „Zu prüfen“ als geschäftlich markieren. Ein Tipp macht daraus die Abrechnung: ein PDF mit Deckblatt, Tabelle und allen Belegen, dazu die Tabelle als CSV und die Originaldateien als ZIP – zum Teilen per Mail oder in „Dateien“.</p> <p>Spesen werden erstattet und zählen deshalb nicht zu deinem Budget; wenn du willst, doch. Was eingereicht und erstattet wurde, bleibt vermerkt, und für die nächste Reise beginnt eine neue Abrechnung.</p>",
+        a: "<p>Ja, <a href=\"/spesen\">so funktionieren Spesen</a>. Schalte unter <em>Verwalten → Spesen</em> das Modul ein. Ein eigener Reiter sammelt dann Belege und Buchungen: Beleg fotografieren, ein Foto oder PDF aus „Dateien“ hinzufügen, von Hand erfassen oder eine Apple-Pay-Zahlung unter „Zu prüfen“ als geschäftlich markieren. Ein Tipp macht daraus die Abrechnung: ein PDF mit Deckblatt, Tabelle und allen Belegen, dazu die Tabelle als CSV und die Originaldateien als ZIP – zum Teilen per Mail oder in „Dateien“.</p> <p>Spesen werden erstattet und zählen deshalb nicht zu deinem Budget; wenn du willst, doch. Was eingereicht und erstattet wurde, bleibt vermerkt, und für die nächste Reise beginnt eine neue Abrechnung.</p>",
       },
       {
         q: "Wie genau werden Kassenbelege erkannt?",
@@ -380,7 +514,7 @@ const de: Dictionary = {
       },
       {
         q: "Verbindet sich Monatskasse mit meiner Bank?",
-        a: "<p>Nein. Monatskasse ist ein persönliches Haushaltsbuch. Die App braucht keine Bankzugangsdaten, verbindet sich mit keiner Bank und bewegt kein Geld.</p>",
+        a: "<p>Nein. Monatskasse ist ein persönliches Haushaltsbuch. Die App braucht keine Bankzugangsdaten, verbindet sich mit keiner Bank und bewegt kein Geld. Mehr dazu unter <a href=\"/ohne-kontoanbindung\">Haushaltsbuch ohne Kontoanbindung</a>.</p>",
       },
       {
         q: "Welche Geräte werden unterstützt?",

@@ -21,6 +21,8 @@ const symbols = [
   '<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>',
   '<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5s1.1-6.1 3.4-8.5z"/></symbol>',
   '<symbol id="i-chevron" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>',
+  '<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>',
+  '<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>',
 ].join("");
 
 export default function IconSprite() {
@@ -31,7 +33,7 @@ export default function IconSprite() {
 
 export type IconName =
   | "check" | "plus" | "bolt" | "chart" | "list" | "widget" | "devices" | "ring" | "bell" | "mic"
-  | "tag" | "share" | "moon" | "person" | "cloud" | "eyeoff" | "faceid" | "mail" | "arrow" | "globe" | "chevron";
+  | "tag" | "share" | "moon" | "person" | "cloud" | "eyeoff" | "faceid" | "mail" | "arrow" | "globe" | "chevron" | "menu" | "x";
 
 export function Icon({ name, className = "i" }: { name: IconName; className?: string }) {
   return (

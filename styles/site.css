@@ -86,7 +86,10 @@ svg.i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor;
 .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 56px; align-items: center; padding: 72px 0 88px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 14px; margin: 0; font-weight: 600; color: #c7c7f5; }
 .app-icon { border-radius: 22.4%; box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.7); }
-.hero h1 {
+/* Die h1 fasst beide Zeilen; jede steht wie zuvor als eigener Block. */
+.hero h1 { margin: 0; font: inherit; }
+.hero h1 > span { display: block; }
+.hero-title {
   font-family: var(--font-round); font-weight: 800;
   font-size: clamp(2.5rem, 5.6vw, 4.3rem); line-height: 1.04; letter-spacing: -0.025em;
   margin: 22px 0 20px; text-wrap: balance;
@@ -118,12 +121,31 @@ svg.i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor;
   filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.55));
 }
 
+/* Kopfbereich der Unterseiten: wie auf der Startseite, mit kleinerer Überschrift (die
+   Titel sind länger) und ohne Widget neben dem Telefon. */
+.page-hero .hero-grid { padding: 64px 0 76px; }
+.page-hero .hero-title { font-size: clamp(2.1rem, 4.3vw, 3.3rem); line-height: 1.06; hyphens: auto; }
+.page-hero .hero-visual { width: min(100%, 290px); padding-left: 0; }
+.page-hero .eyebrow .app-icon { width: 44px; height: 44px; }
+.more-link { text-align: center; margin: 40px 0 0; }
+.more-link a { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; text-decoration: none; }
+.tile a { color: var(--accent-text); }
+@media (max-width: 920px) {
+  .page-hero.compact .hero-visual { display: none; }
+  .page-hero.compact .hero-grid { padding-bottom: 56px; }
+}
+@media (max-width: 560px) {
+  .page-hero .hero-grid { padding: 32px 0 52px; }
+  .page-hero .hero-title { font-size: clamp(1.9rem, 8.6vw, 2.4rem); }
+  .page-hero .eyebrow .app-icon { width: 56px; height: 56px; }
+}
+
 /* Abschnitte */
 section { padding: 104px 0; }
 .alt { background: var(--bg-alt); }
 .section-head { max-width: 740px; margin: 0 auto; text-align: center; }
-.section-head h2, .card h3, .row h3 { font-family: var(--font-round); letter-spacing: -0.02em; text-wrap: balance; }
-.section-head h2 { font-size: clamp(2rem, 4.2vw, 3.05rem); line-height: 1.08; margin: 0 0 16px; }
+.section-head h1, .section-head h2, .card h3, .row h3 { font-family: var(--font-round); letter-spacing: -0.02em; text-wrap: balance; }
+.section-head h1, .section-head h2 { font-size: clamp(2rem, 4.2vw, 3.05rem); line-height: 1.08; margin: 0 0 16px; }
 .section-head p { color: var(--muted); font-size: 1.15rem; margin: 0; }
 .kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; font-size: 0.95rem; color: var(--k, var(--accent-text)); }
 .kicker .i { width: 20px; height: 20px; }
@@ -184,7 +206,7 @@ section { padding: 104px 0; }
 .privat-tile .i { width: 30px; height: 30px; color: #b4b4ff; margin-bottom: 16px; stroke-width: 1.6; }
 .privat-tile h3 { margin: 0 0 6px; font-size: 1.1rem; }
 .privat-tile p { margin: 0; color: rgba(235, 235, 255, 0.74); font-size: 0.98rem; }
-.privat-link { text-align: center; margin: 40px 0 0; }
+.privat-link { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 36px; margin: 40px 0 0; }
 .privat-link a { display: inline-flex; align-items: center; gap: 6px; color: #d0d0ff; font-weight: 650; text-decoration: none; }
 .privat-link a:hover { color: #fff; }
 
@@ -205,20 +227,31 @@ section { padding: 104px 0; }
 .faq ol, .faq ul { padding-left: 1.3em; margin: 0 0 10px; }
 .faq li { margin-bottom: 6px; }
 
-/* Apple Pay einrichten */
-.guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 52px; counter-reset: step; }
-.gstep { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
-.gstep h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.1rem; line-height: 1.3; }
-.gstep h3::before { counter-increment: step; content: counter(step); flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); font-size: 0.9rem; }
-.gstep.cards h3::before { content: "✓"; }
-.gstep p { margin: 0; color: var(--muted); }
-.gstep .warn { color: var(--orange); font-size: 0.95rem; }
+/* Apple Pay einrichten: ein Schritt je Zeile an einer durchgehenden Linie – links die Nummer,
+   daneben der Text, rechts der Ausschnitt aus der Kurzbefehle-App. */
+.guide { list-style: none; padding: 0; max-width: 940px; margin: 56px auto 0; }
+.gstep { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(0, 340px); column-gap: 28px; align-items: start; padding-bottom: 64px; }
+.gstep:last-child { padding-bottom: 0; }
+.gstep:not(:last-child)::before { content: ""; position: absolute; left: 23px; top: 58px; bottom: 10px; width: 2px; border-radius: 2px; background: var(--line); }
+.gnum {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-family: var(--font-round); font-weight: 800; font-size: 1.25rem; line-height: 1;
+}
+.gnum .i { width: 24px; height: 24px; stroke-width: 2.6; }
+.gstep.cards .gnum { background: var(--teal); }
+@media (prefers-color-scheme: dark) { .gnum { color: #0b0b16; } }
+.gcopy h3 { font-family: var(--font-round); font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; margin: 8px 0 10px; }
+.gcopy p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+.gcopy .warn {
+  display: flex; gap: 10px; margin-top: 16px; padding: 12px 14px; border-radius: 16px; font-size: 0.95rem; line-height: 1.5; color: var(--text);
+  background: color-mix(in srgb, var(--orange) 9%, transparent); border: 1px solid color-mix(in srgb, var(--orange) 26%, transparent);
+}
+.gcopy .warn::before { content: "!"; flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--orange); color: var(--bg); font-weight: 800; font-size: 0.85rem; line-height: 1; }
 /* Bildschirmfotos der Kurzbefehle-App: hell aufgenommen, auch im Dunkelmodus hell */
-.gshot { display: block; margin-top: 6px; }
-.gshot img { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; border-radius: 18px; border: 1px solid var(--line); }
+.gshot img { display: block; width: 100%; height: auto; border-radius: 26px; border: 1px solid var(--line); box-shadow: var(--shadow); }
 /* Blau und Orange der Kurzbefehle in Tönen mit genug Kontrast (WCAG 4,5 : 1) */
 .mk { --mk-panel: #f2f2f7; --mk-row: #ffffff; --mk-text: #1c1c1e; --mk-sub: #6e6e73; --mk-link: #0066cc; --mk-fill: #0071e3; --mk-todo: #b45309;
-      margin-top: 6px; background: var(--mk-panel); color: var(--mk-text); border-radius: 18px; padding: 12px; display: grid; gap: 7px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.86rem; }
+      background: var(--mk-panel); color: var(--mk-text); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow); padding: 16px; display: grid; gap: 8px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.86rem; }
 @media (prefers-color-scheme: dark) { .mk { --mk-panel: #1c1c1e; --mk-row: #2c2c2e; --mk-text: #f2f2f7; --mk-sub: #98989f; --mk-link: #4da3ff; --mk-todo: #f59e0b; } }
 .mk b { font-weight: 650; }
 .mk-row { display: flex; align-items: center; gap: 9px; background: var(--mk-row); border-radius: 11px; padding: 8px 11px; }
@@ -242,7 +275,14 @@ section { padding: 104px 0; }
 .mk-app img { display: block; width: 100%; height: 100%; border-radius: 22.4%; }
 .mk-sentence { background: var(--mk-row); border-radius: 11px; padding: 9px 11px; line-height: 1.9; }
 .hint { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (max-width: 920px) { .guide { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  .gstep { grid-template-columns: 36px minmax(0, 1fr); column-gap: 16px; padding-bottom: 48px; }
+  .gstep:not(:last-child)::before { left: 17px; top: 44px; bottom: 8px; }
+  .gnum { width: 36px; height: 36px; font-size: 1.02rem; }
+  .gnum .i { width: 20px; height: 20px; }
+  .gcopy h3 { margin-top: 4px; }
+  .gvisual { grid-column: 2; margin-top: 20px; max-width: 380px; }
+}
 
 /* Weg je nach iOS-Version: iOS 27 hat Automationen zu Kurzbefehlen mit Auslöser gemacht */
 .os-radio { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
@@ -253,12 +293,18 @@ section { padding: 104px 0; }
 #ios27:focus-visible ~ .os-switch [for="ios27"], #ios26:focus-visible ~ .os-switch [for="ios26"] { outline: 2px solid var(--accent); outline-offset: 2px; }
 .os-hint { text-align: center; color: var(--muted); font-size: 0.95rem; margin: 12px 0 0; }
 #ios27:checked ~ .guide.ios26, #ios26:checked ~ .guide.ios27 { display: none; }
-.guide.ios27, .guide.ios26 { margin-top: 28px; }
-.guide > .gstep.cards:nth-child(odd) { grid-column: 1 / -1; }
+.guide.ios27, .guide.ios26 { margin-top: 56px; }
 /* Ab iOS 27 als fertiger Kurzbefehl zum Hinzufügen */
-.gquick { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 28px; margin-top: 28px; padding: 22px 24px; border-radius: 24px; background: var(--accent-soft); border: 1px solid var(--accent); }
-.gquick h3 { margin: 0 0 6px; font-size: 1.1rem; line-height: 1.3; }
-.gquick p { margin: 0; color: var(--muted); max-width: 62ch; }
+.gquick {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 20px 24px; max-width: 940px; margin: 36px auto 0; padding: 28px 32px; border-radius: 28px; color: #fff;
+  background: radial-gradient(520px 260px at 100% 0%, rgba(91, 91, 214, 0.6), transparent 70%), linear-gradient(160deg, var(--ink-1), var(--ink-2));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.gquick-ico { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: rgba(255, 255, 255, 0.1); color: #c7c7f5; }
+.gquick-ico .i { width: 26px; height: 26px; }
+.gquick > div { flex: 1 1 320px; }
+.gquick h3 { font-family: var(--font-round); font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 6px; }
+.gquick p { margin: 0; color: rgba(235, 235, 255, 0.78); font-size: 0.98rem; max-width: 60ch; }
 .gquick .btn { flex: none; }
 #ios26:checked ~ .gquick { display: none; }
 .mk-row .chev { margin-left: auto; color: var(--mk-sub); }
@@ -279,14 +325,18 @@ section { padding: 104px 0; }
 /* Kontakt */
 .kontakt { padding-top: 0; }
 .kontakt-card {
-  max-width: 780px; margin: 0 auto; text-align: center; border-radius: 30px; padding: 48px 32px;
-  background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(135deg, #5B5BD6, #14B8A6) border-box;
-  border: 1.5px solid transparent; box-shadow: var(--shadow);
+  max-width: 940px; margin: 0 auto; border-radius: 30px; padding: 44px 48px 30px; color: #fff;
+  background: radial-gradient(560px 300px at 100% 0%, rgba(91, 91, 214, 0.6), transparent 70%), linear-gradient(160deg, var(--ink-1), var(--ink-2));
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
-.kontakt-card h2 { font-family: var(--font-round); font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -0.015em; line-height: 1.15; margin: 0 0 12px; }
-.kontakt-card p { color: var(--muted); margin: 0 auto 24px; max-width: 36em; }
-.kontakt-card .btn { margin-bottom: 18px; }
-.kontakt-card .small { font-size: 0.95rem; margin-bottom: 0; }
+.kontakt-main { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px 40px; }
+.kontakt-card h2 { font-family: var(--font-round); font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -0.015em; line-height: 1.15; text-wrap: balance; margin: 0 0 10px; }
+.kontakt-card p { margin: 0; color: rgba(235, 235, 255, 0.8); }
+.kontakt-card a:not(.btn) { color: #d0d0ff; }
+.kontakt-card .btn { flex: none; }
+.kontakt-card .btn .i { width: 20px; height: 20px; }
+.kontakt-card .small { display: flex; gap: 12px; align-items: flex-start; margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.93rem; color: rgba(235, 235, 255, 0.66); }
+.kontakt-card .small .i { width: 20px; height: 20px; margin-top: 2px; color: #b4b4ff; }
 
 /* Fußzeile */
 footer { border-top: 1px solid var(--line); padding: 36px 0 52px; color: var(--muted); font-size: 0.93rem; }
@@ -310,11 +360,13 @@ footer { border-top: 1px solid var(--line); padding: 36px 0 52px; color: var(--m
   body { font-size: 16px; }
   section { padding: 72px 0; }
   .wrap { width: min(100% - 32px, 1120px); }
-  .nav-links .optional { display: none; }
   .hero-visual { padding-left: 56px; }
   .card { padding: 30px 24px 0; border-radius: 26px; }
   .grid, .privat-grid { grid-template-columns: 1fr; }
-  .kontakt-card { padding: 36px 22px; }
+  .kontakt-card { padding: 32px 24px 24px; border-radius: 26px; }
+  .kontakt-card .btn { width: 100%; }
+  .gquick { padding: 24px; }
+  .gquick .btn { width: 100%; }
   .btn { padding: 0 20px; }
   .cta .btn { flex: 1 1 auto; }
 }
@@ -507,7 +559,7 @@ picture { display: contents; }
   .hero-grid { padding: 36px 0 60px; gap: 44px; }
   .eyebrow { gap: 12px; font-size: 0.95rem; }
   .eyebrow .app-icon { width: 72px; height: 72px; }
-  .hero h1 { font-size: clamp(2.15rem, 9.8vw, 2.7rem); line-height: 1.05; letter-spacing: -0.03em; margin: 16px 0 14px; }
+  .hero-title { font-size: clamp(2.15rem, 9.8vw, 2.7rem); line-height: 1.05; letter-spacing: -0.03em; margin: 16px 0 14px; }
   .lead { font-size: 1rem; line-height: 1.5; max-width: 35ch; margin-bottom: 20px; }
   .pills { gap: 6px 12px; margin-bottom: 30px; }
   .pills li { padding: 0; background: none; border: 0; border-radius: 0; gap: 4px; font-size: 0.86rem; color: rgba(235, 235, 255, 0.88); }
@@ -523,7 +575,6 @@ picture { display: contents; }
 
 /* Sehr schmale Geräte (320 px): Die Anleitung bleibt in der Breite, lange Zeilen der
    Kurzbefehl-Ansichten brechen um, statt die Seite seitlich scrollbar zu machen. */
-@media (max-width: 920px) { .guide { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 380px) {
   .mk-map { flex-wrap: wrap; row-gap: 2px; }
   .mk-map small { white-space: normal; }
@@ -537,3 +588,58 @@ picture { display: contents; }
 }
 .skip-link:focus { top: 12px; }
 
+
+/* Wege zu den Unterseiten */
+.nav-links a[aria-current] { color: #fff; }
+.row .copy > p.row-link { margin: 26px 0 0; font-size: 1.05rem; }
+.row-link a { display: inline-flex; align-items: center; gap: 6px; color: var(--k); font-weight: 650; text-decoration: none; }
+.row-link a:hover { text-decoration: underline; }
+
+/* Menü auf schmalen Bildschirmen: ein Knopf statt der Links, darunter ein Blatt mit allen
+   Wegen, den Sprachen und dem App-Store-Badge. */
+.menu-btn {
+  display: none; place-items: center; width: 40px; height: 40px; margin: 0 -4px 0 0; padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 12px; background: transparent; color: #fff; cursor: pointer;
+}
+.menu-btn:hover { background: rgba(255, 255, 255, 0.08); }
+.menu-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.menu-btn .i { width: 22px; height: 22px; stroke-width: 2; }
+.menu-btn .menu-close { display: none; }
+.menu-btn:has(+ .site-menu:popover-open) { background: rgba(255, 255, 255, 0.12); }
+.menu-btn:has(+ .site-menu:popover-open) .menu-open { display: none; }
+.menu-btn:has(+ .site-menu:popover-open) .menu-close { display: block; }
+.site-menu {
+  position: fixed; inset: auto; top: 68px; left: 12px; right: 12px; width: auto; margin: 0; padding: 10px;
+  max-height: calc(100dvh - 84px); overflow: auto;
+  border: 1px solid var(--line); border-radius: 24px; background: var(--card); color: var(--text);
+  box-shadow: 0 1px 2px rgba(16, 16, 40, 0.06), 0 24px 48px -16px rgba(16, 16, 40, 0.45);
+}
+.site-menu::backdrop { background: rgba(8, 8, 20, 0.5); }
+.site-menu ul { list-style: none; margin: 0; padding: 0; }
+.menu-links a, .menu-links a:hover {
+  display: flex; align-items: center; justify-content: space-between; padding: 13px 14px; border-radius: 14px;
+  color: var(--text); text-decoration: none; font-family: var(--font-round); font-weight: 700; font-size: 1.12rem;
+}
+.menu-links a:hover { background: var(--bg-alt); }
+.menu-links a[aria-current], .menu-links a[aria-current]:hover { background: var(--accent-soft); color: var(--accent-text); }
+.menu-links .i { width: 18px; height: 18px; color: var(--muted); transform: rotate(-90deg); stroke-width: 2.2; }
+.menu-links .minor:first-of-type, .menu-links li:not(.minor) + .minor { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.menu-links .minor a, .menu-links .minor a:hover { padding: 10px 14px; font-family: var(--font); font-weight: 500; font-size: 1rem; color: var(--muted); }
+.menu-links .minor a[aria-current] { color: var(--accent-text); }
+.site-menu .lang-title { margin: 14px 14px 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.menu-langs { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px !important; }
+.menu-langs a, .menu-langs a:hover {
+  display: block; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line);
+  color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 600;
+}
+.menu-langs a[aria-current], .menu-langs a[aria-current]:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+.site-menu .store-badge { margin: 18px 14px 8px; }
+.site-menu .store-badge img { height: 46px; }
+@media (max-width: 980px) {
+  .nav-links .optional, .nav-links .lang-btn { display: none; }
+  .menu-btn { display: inline-grid; }
+}
+
+/* Zeilen mit Titel und Unterzeile in den nachgebauten Ansichten (Spesen-Seite) */
+.mk-row > span:first-child { min-width: 0; }
+.mk-row .end { white-space: nowrap; padding-left: 10px; }

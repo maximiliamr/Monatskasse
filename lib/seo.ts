@@ -52,13 +52,22 @@ export function shareImage(lang: Language) {
   };
 }
 
+/** Titel und Beschreibung einer Seite, wie sie in den Suchergebnissen stehen. */
+export function pageTitle(kind: PageKind, lang: Language): { title: string; description: string } {
+  const t = dictionary(lang);
+  if (kind === "home") return { title: t.meta.title, description: t.meta.description };
+  if (kind === "applePay") return { title: t.applePay.page.title, description: t.applePay.page.description };
+  if (kind === "reports") return { title: t.reports.title, description: t.reports.description };
+  if (kind === "free") return { title: t.free.title, description: t.free.description };
+  return { title: t.privacyPage.title, description: t.privacyPage.description };
+}
+
 export function pageMetadata(kind: PageKind, lang: Language): Metadata {
   const t = dictionary(lang);
   const url = absolute(pathFor(kind, lang));
-  const title = kind === "home" ? t.meta.title : t.privacyPage.title;
-  const description = kind === "home" ? t.meta.description : t.privacyPage.description;
-  const ogTitle = kind === "home" ? t.meta.ogTitle : t.privacyPage.title;
-  const ogDescription = kind === "home" ? t.meta.ogDescription : t.privacyPage.description;
+  const { title, description } = pageTitle(kind, lang);
+  const ogTitle = kind === "home" ? t.meta.ogTitle : title;
+  const ogDescription = kind === "home" ? t.meta.ogDescription : description;
   const others = languages.filter((l) => l.code !== lang.code);
 
   return {

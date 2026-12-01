@@ -21,5 +21,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: lastChange([`content/privacy/${language(l.privacyPolicy).code}.html`, "components/PrivacyPage.tsx", "styles/policy.css"]),
     alternates: { languages: alternates("privacy") },
   }));
-  return [...home, ...privacy];
+  const applePay = languages.map((l) => ({
+    url: absolute(paths.applePay(l)),
+    lastModified: lastChange([`i18n/dictionaries/${l.code}.ts`, "components/ApplePayPage.tsx", "components/PageHero.tsx", "components/home/ApplePay.tsx", "styles", `public/bilder/${l.code}/anleitung`]),
+    alternates: { languages: alternates("applePay") },
+  }));
+  const free = languages.map((l) => ({
+    url: absolute(paths.free(l)),
+    lastModified: lastChange([`i18n/dictionaries/${l.code}.ts`, "components/FreePage.tsx", "components/PageHero.tsx", "styles"]),
+    alternates: { languages: alternates("free") },
+  }));
+  const reports = languages.map((l) => ({
+    url: absolute(paths.reports(l)),
+    lastModified: lastChange([`i18n/dictionaries/${l.code}.ts`, "components/ReportsPage.tsx", "components/PageHero.tsx", "styles", `public/bilder/${l.code}/reports.jpg`]),
+    alternates: { languages: alternates("reports") },
+    images: [absolute(image(l, "reports.jpg"))],
+  }));
+  return [...home, ...free, ...applePay, ...reports, ...privacy];
 }

@@ -10,9 +10,9 @@ Schriften oder Skripte.
 |---|---|
 | `i18n/languages.json` | Sprachen der Seite: Code, hreflang, Open-Graph-Locale, Name, App-Name, App-Store-Storefront (`appStore`), welche Datenschutzerklärung gilt, Texte des Teilbilds. Dazu Adresse, Entwickler, Kontakt, Mindest-iOS, `appStoreId` (Badge, Smart-App-Banner) und `appStoreRating`. |
 | `i18n/dictionaries/<code>.ts` | Alle Texte einer Sprache. Der Typ `Dictionary` (`i18n/types.ts`) legt fest, was jede Sprache liefern muss. |
-| `i18n/config.ts` | Adressen (`/`, `/datenschutz`, `/en`, `/en/privacy` …), Bilder mit Rückfallsprache, Sprachnamen. |
-| `app/(de)/` | Deutsch ohne Präfix – Startseite und Datenschutz. |
-| `app/[lang]/` | Jede weitere Sprache unter `/<code>`: Startseite, Datenschutz, 404, Markdown-Fassung. |
+| `i18n/config.ts` | Adressen (`/`, `/apple-pay`, `/datenschutz`, `/en`, `/en/apple-pay`, `/en/privacy` …), Bilder mit Rückfallsprache, Sprachnamen. |
+| `app/(de)/` | Deutsch ohne Präfix – Startseite, „Ohne Kontoanbindung“ (`/ohne-kontoanbindung`), Apple-Pay-Anleitung (`/apple-pay`), Spesen (`/spesen`) und Datenschutz. |
+| `app/[lang]/` | Jede weitere Sprache unter `/<code>`: Startseite, „Ohne Kontoanbindung“ (`no-bank-linking`), Apple-Pay-Anleitung, Spesen (`expense-reports`), Datenschutz, 404, Markdown-Fassung. |
 | `app/robots.txt`, `app/llms.txt`, `app/sitemap.ts`, `app/manifest.ts` | Für Suchmaschinen und KI, alles aus denselben Daten erzeugt. |
 | `components/` | Leiste mit Sprachwahl, Sprachhinweis, Fusszeile, die Abschnitte der Startseite. |
 | `lib/seo.ts`, `lib/structured-data.tsx`, `lib/llm.ts` | Meta-Angaben und hreflang, schema.org-Daten (JSON-LD), llms.txt und Markdown. |
@@ -47,9 +47,12 @@ npm run preview    # Build und Auslieferung wie bei Cloudflare (wrangler dev)
 
 - Die Google Search Console ist über einen TXT-Eintrag im DNS (Cloudflare) bestätigt – den Eintrag nicht löschen.
 - Sitemap: `https://monatskasse.de/sitemap.xml` (Sprachfassungen, Datum der letzten Änderung aus Git, Bilder).
-- `appStoreRating` in `i18n/languages.json`: sobald die App Bewertungen hat, `{ "ratingValue": 4.8, "ratingCount": 12 }`
-  eintragen. Erst dann beschreiben die strukturierten Daten die App als `MobileApplication` – Google verlangt dafür
-  eine Bewertung und meldet die Angabe sonst als Fehler.
+- `appStoreRating` in `i18n/languages.json`: die Bewertung je Storefront, von Hand gepflegt, etwa
+  `{ "de": { "ratingValue": 4.8, "ratingCount": 12 } }` (Zahlen aus dem App Store). Nur für Sprachen, deren Store
+  eine Bewertung hat, beschreiben die strukturierten Daten die App als `MobileApplication` – Google verlangt dafür
+  eine Bewertung und meldet die Angabe sonst als Fehler. Ab und zu nachführen.
+- Die Apple-Pay-Anleitung hat ihre eigene Seite, damit sie unter ihrem Thema gefunden wird. Die alte Sprungmarke
+  `/#apple-pay` leitet die Startseite dorthin weiter.
 - Markdown-Fassungen, `llms.txt` und Next-Datendateien tragen `X-Robots-Tag: noindex` (`public/_headers`),
   damit sie nicht als Doppel der Seiten im Index stehen.
 - Neue oder geänderte Bilder: `AppStore/Screenshots/webseite-bilder.sh --nur-varianten` (im App-Repository)
