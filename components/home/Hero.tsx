@@ -4,6 +4,7 @@ import AppIcon from "../AppIcon";
 import { Icon } from "../IconSprite";
 import Phone from "../Phone";
 import Picture from "../Picture";
+import StoreRating from "../StoreRating";
 
 export default function Hero({ lang, t }: { lang: Language; t: Dictionary }) {
   const store = appStoreUrl(lang);
@@ -22,28 +23,25 @@ export default function Hero({ lang, t }: { lang: Language; t: Dictionary }) {
             <span className="hero-title">{t.hero.title}</span>
           </h1>
           <p className="lead" dangerouslySetInnerHTML={{ __html: t.hero.lead }} />
-          <ul className="pills">
-            {t.hero.pills.map((pill) => (
-              <li key={pill}>
-                <Icon name="check" />
-                {pill}
-              </li>
-            ))}
-          </ul>
+          {/* Bewusst wenig: ein Weg in den App Store, daneben die Bewertung. Was die App
+              nicht verlangt (Konto, Werbung, Tracking), sagt der Satz darüber. */}
           <div className="cta">
             {store && (
               <a className="store-badge" href={store}>
                 <img src={image(lang, "app-store.svg")} width="150" height="50" alt={t.hero.store} />
               </a>
             )}
-            <a className={store ? "btn btn-glass" : "btn btn-light"} href={`#${t.ids.features}`}>
-              {t.hero.ctaFeatures}
-              <Icon name="chevron" />
-            </a>
+            <StoreRating lang={lang} t={t} />
             {!store && (
-              <a className="btn btn-glass" href={`#${t.ids.help}`}>
-                {t.hero.ctaHelp}
-              </a>
+              <>
+                <a className="btn btn-light" href={`#${t.ids.features}`}>
+                  {t.hero.ctaFeatures}
+                  <Icon name="chevron" />
+                </a>
+                <a className="btn btn-glass" href={`#${t.ids.help}`}>
+                  {t.hero.ctaHelp}
+                </a>
+              </>
             )}
           </div>
         </div>

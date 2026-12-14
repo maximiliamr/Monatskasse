@@ -47,10 +47,9 @@ npm run preview    # Build und Auslieferung wie bei Cloudflare (wrangler dev)
 
 - Die Google Search Console ist über einen TXT-Eintrag im DNS (Cloudflare) bestätigt – den Eintrag nicht löschen.
 - Sitemap: `https://monatskasse.de/sitemap.xml` (Sprachfassungen, Datum der letzten Änderung aus Git, Bilder).
-- `appStoreRating` in `i18n/languages.json`: die Bewertung je Storefront, von Hand gepflegt, etwa
-  `{ "de": { "ratingValue": 4.8, "ratingCount": 12 } }` (Zahlen aus dem App Store). Nur für Sprachen, deren Store
-  eine Bewertung hat, beschreiben die strukturierten Daten die App als `MobileApplication` – Google verlangt dafür
-  eine Bewertung und meldet die Angabe sonst als Fehler. Ab und zu nachführen.
+- `appStoreRating` in `i18n/languages.json`: der Schnitt der Bewertungen je Storefront, von Hand gepflegt, etwa
+  `{ "de": 4.8 }` (Zahl aus dem App Store). Er steht sichtbar unter dem App-Store-Badge. In den strukturierten Daten
+  steht er bewusst nicht: Google lässt dort keine Bewertungen zu, die von einer anderen Website übernommen sind.
 - Die Apple-Pay-Anleitung hat ihre eigene Seite, damit sie unter ihrem Thema gefunden wird. Die alte Sprungmarke
   `/#apple-pay` leitet die Startseite dorthin weiter.
 - Markdown-Fassungen, `llms.txt` und Next-Datendateien tragen `X-Robots-Tag: noindex` (`public/_headers`),

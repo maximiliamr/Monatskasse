@@ -27,14 +27,7 @@ export default function FreePage({ lang }: { lang: Language }) {
           kicker={f.kicker}
           heading={f.heading}
           lead={f.lead}
-          pills={f.pills}
           shot={{ file: "overview.jpg", alt: t.hero.phoneAlt }}
-          action={
-            <a className="btn btn-glass" href={`${paths.home(lang)}#${t.ids.features}`}>
-              {t.hero.ctaFeatures}
-              <Icon name="chevron" />
-            </a>
-          }
         />
         <section>
           <div className="wrap">

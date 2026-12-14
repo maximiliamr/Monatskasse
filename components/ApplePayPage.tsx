@@ -3,7 +3,6 @@ import { applePayData, JsonLd } from "@/lib/structured-data";
 import Footer from "./Footer";
 import ApplePay from "./home/ApplePay";
 import Contact from "./home/Contact";
-import { Icon } from "./IconSprite";
 import IconSprite from "./IconSprite";
 import Nav from "./Nav";
 import PageHero from "./PageHero";
@@ -28,14 +27,7 @@ export default function ApplePayPage({ lang }: { lang: Language }) {
           kicker={page.kicker}
           heading={page.heading}
           lead={page.lead}
-          pills={page.pills}
           shot={{ file: "apple-pay.jpg", alt: t.features.rows[1].alt }}
-          action={
-            <a className="btn btn-glass" href={`#${t.ids.applePay}`}>
-              {page.cta}
-              <Icon name="chevron" />
-            </a>
-          }
           compact
         />
         <ApplePay t={t} />

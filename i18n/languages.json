@@ -7,9 +7,7 @@
   "email": "support@monatskasse.de",
   "minimumOS": "18.5",
   "appStoreId": "6753881999",
-  "appStoreRating": {
-    "de": { "ratingValue": 5, "ratingCount": 6 }
-  },
+  "appStoreRating": { "de": 5.0 },
   "languages": [
     {
       "code": "de",

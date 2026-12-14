@@ -27,14 +27,7 @@ export default function ReportsPage({ lang }: { lang: Language }) {
           kicker={r.kicker}
           heading={r.heading}
           lead={r.lead}
-          pills={r.pills}
           shot={{ file: "reports.jpg", alt: r.phoneAlt }}
-          action={
-            <a className="btn btn-glass" href="#ablauf">
-              {r.cta}
-              <Icon name="chevron" />
-            </a>
-          }
         />
         <section id="ablauf">
           <div className="wrap">

@@ -1,11 +1,14 @@
 // Strukturierte Daten (schema.org, JSON-LD) – für Suchmaschinen und KI-Antworten.
-import { absolute, appStoreRating, appStoreUrl, dictionary, image, languages, paths, site, type Language } from "@/i18n/config";
+// Bewusst ohne Bewertung: Google lässt als AggregateRating nur Bewertungen zu, die auf der
+// Seite selbst entstanden sind, keine aus dem App Store übernommenen. Ohne Bewertung gibt
+// es auch keine MobileApplication-Angabe, denn dafür verlangt Google eine. Die Bewertung
+// steht stattdessen sichtbar im Kopfbereich (components/StoreRating.tsx).
+import { absolute, appStoreUrl, dictionary, image, languages, paths, site, type Language } from "@/i18n/config";
 import { plain } from "./text";
 
 const ids = {
   website: absolute("/#website"),
   developer: absolute("/#developer"),
-  app: absolute("/#app"),
 };
 
 function developer() {
@@ -24,50 +27,15 @@ function website() {
   };
 }
 
-/**
- * Die App als MobileApplication – nur mit Bewertung aus dem App Store. Ohne sie wertet
- * Google die Angabe als unvollständig und meldet sie in der Search Console als Fehler.
- */
-function app(lang: Language) {
-  const t = dictionary(lang);
-  const rating = appStoreRating(lang);
-  const store = appStoreUrl(lang);
-  if (!rating || !store) return null;
-  return {
-    "@type": "MobileApplication",
-    "@id": ids.app,
-    name: lang.appName,
-    alternateName: languages.filter((l) => l.appName !== lang.appName).map((l) => l.appName),
-    description: t.meta.description,
-    url: absolute(paths.home(lang)),
-    image: absolute("/bilder/icon.png"),
-    screenshot: ["overview.jpg", "add.jpg", "apple-pay.jpg", "insights.jpg", "expenses.jpg", "ipad.jpg"].map((f) => absolute(image(lang, f))),
-    applicationCategory: "FinanceApplication",
-    operatingSystem: `iOS ${site.minimumOS}, iPadOS ${site.minimumOS}`,
-    availableOnDevice: ["iPhone", "iPad"],
-    inLanguage: languages.map((l) => l.hreflang),
-    isAccessibleForFree: true,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-    featureList: [...t.features.rows.map((r) => r.title), ...t.details.tiles.map((tile) => tile.title)],
-    author: { "@id": ids.developer },
-    publisher: { "@id": ids.developer },
-    installUrl: store,
-    downloadUrl: store,
-    aggregateRating: { "@type": "AggregateRating", ratingValue: rating.ratingValue, ratingCount: rating.ratingCount, bestRating: 5, worstRating: 1 },
-  };
-}
-
 export function homeData(lang: Language) {
   const t = dictionary(lang);
   const url = absolute(paths.home(lang));
-  const application = app(lang);
   const store = appStoreUrl(lang);
   return {
     "@context": "https://schema.org",
     "@graph": [
       website(),
       developer(),
-      ...(application ? [application] : []),
       {
         "@type": "WebPage",
         "@id": `${url}#webpage`,
@@ -76,7 +44,6 @@ export function homeData(lang: Language) {
         description: t.meta.description,
         inLanguage: lang.hreflang,
         isPartOf: { "@id": ids.website },
-        ...(application ? { about: { "@id": ids.app } } : {}),
         ...(store ? { relatedLink: store } : {}),
         primaryImageOfPage: absolute(image(lang, "og.jpg")),
       },

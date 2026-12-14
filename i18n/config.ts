@@ -31,15 +31,15 @@ export const site = {
   /** Apple-ID der App aus App Store Connect. */
   appStoreId: registry.appStoreId as string | null,
   /**
-   * Bewertung im App Store je Storefront („de“, „us“ …), von Hand gepflegt. Erst damit
-   * beschreiben die strukturierten Daten die App als MobileApplication – Google verlangt
-   * dafür eine Bewertung. Jeder Store zählt seine eigenen Bewertungen.
+   * Durchschnittliche Bewertung im App Store je Storefront („de“, „us“ …), von Hand
+   * gepflegt. Sie steht sichtbar im Kopfbereich, mit Link in den Store – nicht in den
+   * strukturierten Daten (siehe lib/structured-data.tsx).
    */
-  appStoreRating: registry.appStoreRating as Record<string, { ratingValue: number; ratingCount: number }> | null,
+  appStoreRating: registry.appStoreRating as Record<string, number> | null,
 };
 
 /** Die Bewertung im Store der Sprache – oder keine, solange dort niemand bewertet hat. */
-export function appStoreRating(lang: Language): { ratingValue: number; ratingCount: number } | null {
+export function appStoreRating(lang: Language): number | null {
   return site.appStoreRating?.[lang.appStore] ?? null;
 }
 

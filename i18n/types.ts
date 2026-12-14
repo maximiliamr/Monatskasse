@@ -64,11 +64,12 @@ export interface Dictionary {
     eyebrow: string;
     title: string;
     lead: Html;
-    pills: [string, string, string];
     ctaFeatures: string;
     ctaHelp: string;
     /** Beschriftung des App-Store-Badges für Screenreader, wie auf dem Badge. */
     store: string;
+    /** Hinter dem Schnitt der Bewertung: „5,0 von 5 im App Store“. */
+    rating: string;
     phoneAlt: string;
     widgetAlt: string;
   };
@@ -84,9 +85,6 @@ export interface Dictionary {
       kicker: string;
       heading: string;
       lead: Html;
-      pills: [string, string, string];
-      /** Knopf im Kopfbereich, der zu den Schritten springt. */
-      cta: string;
       stepsTitle: string;
       /** Überschrift über den Fragen zur Automation (help.faq mit `guide`). */
       faqTitle: string;
@@ -112,10 +110,7 @@ export interface Dictionary {
     kicker: string;
     heading: string;
     lead: Html;
-    pills: [string, string, string];
     phoneAlt: string;
-    /** Knopf im Kopfbereich, der zu den Schritten springt. */
-    cta: string;
     stepsTitle: string;
     stepsIntro: Html;
     steps: GuideStep[];
@@ -132,7 +127,6 @@ export interface Dictionary {
     kicker: string;
     heading: string;
     lead: Html;
-    pills: [string, string, string];
     sectionTitle: string;
     sectionIntro: Html;
     tiles: Six<Tile>;
